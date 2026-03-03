@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Florentina – Italienisches Café & Feinkost in Mering</title>
+  <meta name="description" content="Casa Florentina in Mering – Ihr italienisches Café, Bistro & Feinkostgeschäft. Pistazien-Croissants, Focaccia, Cappuccino & mehr. Bürgermeister-Wohlgeschaffen-Straße 8, 86415 Mering. 4,9 ★ auf Google." />
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Casa Florentina",
+    "image": "",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bürgermeister-Wohlgeschaffen-Straße 8",
+      "addressLocality": "Mering",
+      "postalCode": "86415",
+      "addressCountry": "DE"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "44"
+    },
+    "priceRange": "€€",
+    "servesCuisine": "Italienisch",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday"], "opens": "12:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "22:00" }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f9f6f1;
+      --warm-white: #fdfbf8;
+      --sand: #e8e0d3;
+      --taupe: #c4b09a;
+      --brown: #8b6f57;
+      --espresso: #3d2b1f;
+      --dark: #1e1410;
+      --gold: #b8955a;
+      --gold-light: #d4af72;
+      --text: #2d1f16;
+      --text-light: #7a6358;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', system-ui, sans-serif;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--cream);
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── FADE IN ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.5s, box-shadow 0.5s;
+    }
+    nav.scrolled {
+      background: rgba(253, 251, 248, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--espresso); }
+
+    /* ─── STICKY CTA ─── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 99;
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 0.85rem 1.6rem;
+      border-radius: 50px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(61, 43, 31, 0.35);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      animation: fadeIn 1s 2s both;
+    }
+    .sticky-cta:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(61, 43, 31, 0.4);
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 7rem 2rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .container-narrow {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 2rem 7rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(184, 149, 90, 0.08) 0%, transparent 70%),
+        var(--warm-white);
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 85%, rgba(184,149,90,0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(139,111,87,0.05) 0%, transparent 40%);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s 0.2s both;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--espresso);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.3em;
+      animation: fadeUp 0.9s 0.4s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-light);
+      margin-bottom: 3rem;
+      animation: fadeUp 0.9s 0.6s both;
+    }
+
+    .hero-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(184,149,90,0.1);
+      border: 1px solid rgba(184,149,90,0.25);
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      color: var(--espresso);
+      margin-bottom: 3rem;
+      animation: fadeUp 0.9s 0.7s both;
+    }
+    .stars { color: var(--gold); font-size: 0.9rem; }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.9s 0.9s both;
+    }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 1rem 2.4rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--brown); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--espresso);
+      border: 1px solid var(--taupe);
+      padding: 1rem 2.4rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color var(--transition), transform var(--transition), background var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--espresso);
+      background: rgba(61,43,31,0.04);
+      transform: translateY(-2px);
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 3.5rem;
+      opacity: 0.5;
+    }
+
+    /* ─── SECTION LABELS ─── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      text-align: center;
+      color: var(--espresso);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-lead {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 4rem;
+    }
+
+    /* ─── ERLEBNIS ─── */
+    #erlebnis {
+      background: var(--warm-white);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5px;
+      background: var(--sand);
+      border: 1.5px solid var(--sand);
+    }
+
+    .feature-card {
+      background: var(--warm-white);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      transition: box-shadow var(--transition);
+    }
+    .feature-card:hover {
+      box-shadow: 0 20px 50px rgba(61,43,31,0.08);
+      z-index: 1;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--espresso);
+      margin-bottom: 0.8rem;
+    }
+    .feature-text {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* ─── SIGNATURE ─── */
+    #signature {
+      background: var(--espresso);
+      color: var(--cream);
+    }
+
+    #signature .section-label { color: var(--gold-light); }
+    #signature .section-title { color: var(--cream); }
+    #signature .section-lead { color: rgba(249,246,241,0.65); }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .highlight-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(184,149,90,0.4);
+      color: var(--gold-light);
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      transition: background var(--transition), border-color var(--transition);
+      cursor: default;
+    }
+    .highlight-tag:hover {
+      background: rgba(184,149,90,0.1);
+      border-color: var(--gold-light);
+    }
+
+    /* ─── STIMMEN ─── */
+    #stimmen { background: var(--cream); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(196,176,154,0.3);
+      padding: 2.5rem;
+      border-radius: 2px;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .review-card:hover {
+      box-shadow: 0 12px 40px rgba(61,43,31,0.08);
+      transform: translateY(-4px);
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .review-text {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--espresso);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .review-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+
+    /* ─── PHILOSOPHIE ─── */
+    #philosophie {
+      background: var(--warm-white);
+    }
+
+    .philosophie-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .philosophie-quote {
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--espresso);
+      line-height: 1.5;
+      margin-bottom: 2.5rem;
+    }
+
+    .philosophie-text {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    /* ─── EINLADUNG ─── */
+    #einladung {
+      background: linear-gradient(135deg, #2a1b11 0%, var(--espresso) 50%, #4a2e1e 100%);
+      color: var(--cream);
+      text-align: center;
+    }
+    #einladung .section-label { color: var(--gold-light); }
+    #einladung .section-title { color: var(--cream); }
+    #einladung .section-lead { color: rgba(249,246,241,0.7); margin-bottom: 3rem; }
+
+    #einladung .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    #einladung .btn-primary:hover { background: var(--gold-light); }
+    #einladung .btn-secondary {
+      border-color: rgba(184,149,90,0.5);
+      color: var(--gold-light);
+    }
+    #einladung .btn-secondary:hover {
+      border-color: var(--gold-light);
+      background: rgba(184,149,90,0.08);
+    }
+
+    /* ─── BESUCH & KONTAKT ─── */
+    #kontakt { background: var(--cream); }
+
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .kontakt-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .kontakt-block h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--espresso);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      font-size: 1rem;
+      color: var(--gold);
+      width: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .info-text {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    .info-text a {
+      color: var(--espresso);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .info-text a:hover { color: var(--gold); }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(196,176,154,0.2);
+    }
+    .hours-table td {
+      padding: 0.6rem 0;
+      color: var(--text-light);
+    }
+    .hours-table td:first-child {
+      color: var(--espresso);
+      font-weight: 400;
+      width: 45%;
+    }
+    .hours-table .closed td { color: var(--taupe); font-style: italic; }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 0.85rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .map-btn:hover { background: var(--brown); transform: translateY(-2px); }
+
+    .map-embed {
+      margin-top: 2rem;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--sand);
+    }
+    .map-embed iframe {
+      width: 100%;
+      height: 260px;
+      border: none;
+      display: block;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: rgba(249,246,241,0.5);
+      padding: 4rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    @media (max-width: 700px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--cream);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: rgba(249,246,241,0.4);
+      font-style: italic;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-col p, .footer-col a {
+      font-size: 0.82rem;
+      line-height: 1.9;
+      color: rgba(249,246,241,0.5);
+      text-decoration: none;
+      display: block;
+    }
+    .footer-col a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: rgba(249,246,241,0.25);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+    }
+
+    /* ─── RESPONSIVE NAV ─── */
+    .nav-toggle { display: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 22px;
+        height: 1px;
+        background: var(--espresso);
+        transition: all 0.3s;
+      }
+      .sticky-cta { bottom: 1.2rem; right: 1.2rem; padding: 0.75rem 1.3rem; font-size: 0.72rem; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 5rem 1.5rem; }
+      .features-grid { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY CTA -->
+<a href="https://maps.google.com/?q=Casa+Florentina+Bürgermeister-Wohlgeschaffen-Straße+8+86415+Mering" target="_blank" rel="noopener" class="sticky-cta" aria-label="Route planen">
+  ✦ Route planen
+</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Casa Florentina</a>
+  <ul class="nav-links">
+    <li><a href="#erlebnis">Erlebnis</a></li>
+    <li><a href="#signature">Signature</a></li>
+    <li><a href="#stimmen">Stimmen</a></li>
+    <li><a href="#philosophie">Philosophie</a></li>
+    <li><a href="#kontakt">Besuch</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container-narrow">
+      <p class="hero-eyebrow">Mering · Bayern · Seit dem ersten Moment</p>
+      <h1 class="hero-title">Casa<br><em>Florentina</em></h1>
+      <p class="hero-subtitle">Ein kleines Stück Italien — mitten in Mering</p>
+      <div class="hero-rating">
+        <span class="stars">★★★★★</span>
+        <strong>4,9</strong>
+        <span style="color:var(--text-light); font-size:0.78rem;">· 44 Bewertungen auf Google</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary">Jetzt besuchen</a>
+        <a href="tel:" class="btn-secondary">Anrufen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERLEBNIS -->
+  <section id="erlebnis">
+    <div class="container">
+      <p class="section-label reveal">Das Erlebnis</p>
+      <h2 class="section-title reveal">Wo jeder Augenblick<br><em>zählt</em></h2>
+      <p class="section-lead reveal">Kleines Bistro, großes Herzstück. Casa Florentina verbindet italienische Lebensfreude mit der Wärme eines Orts, an den man immer wieder zurückkehren möchte.</p>
+
+      <div class="features-grid reveal">
+        <div class="feature-card">
+          <span class="feature-icon">☕</span>
+          <h3 class="feature-title">Café & Bistro</h3>
+          <p class="feature-text">Vom perfekten Cappuccino bis zum erfrischenden Crodino – jedes Getränk mit Sorgfalt zubereitet.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🥐</span>
+          <h3 class="feature-title">Frühstück & Patisserie</h3>
+          <p class="feature-text">Die berühmten Pistazien-Croissants und eine Frühstückskarte, die Gäste begeistert wiederkehren lässt.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🍷</span>
+          <h3 class="feature-title">Feinkost & Wein</h3>
+          <p class="feature-text">Ausgewählte Produkte aus Italien – zum Genießen vor Ort und Mitnehmen nach Hause.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🌿</span>
+          <h3 class="feature-title">Atmosphäre</h3>
+          <p class="feature-text">Jeder Winkel mit Liebe gestaltet. Romantisch, heimelig, ästhetisch – ein Wohlfühlort der besonderen Art.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE MOMENTE -->
+  <section id="signature">
+    <div class="container">
+      <p class="section-label reveal">Signature-Momente</p>
+      <h2 class="section-title reveal">Das Beste von<br><em>Casa Florentina</em></h2>
+      <p class="section-lead reveal">Was Gäste immer wieder hervorheben – die Momente, die bleiben.</p>
+
+      <div class="highlights reveal">
+        <span class="highlight-tag">🥐 Pistazien-Croissant</span>
+        <span class="highlight-tag">☕ Cappuccino</span>
+        <span class="highlight-tag">🫒 Focaccia</span>
+        <span class="highlight-tag">🍷 Feine Weine</span>
+        <span class="highlight-tag">🥗 Fingerfood</span>
+        <span class="highlight-tag">🍋 Crodino</span>
+        <span class="highlight-tag">🌅 Frühstück</span>
+        <span class="highlight-tag">🛍 Feinkost zum Mitnehmen</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STIMMEN -->
+  <section id="stimmen">
+    <div class="container">
+      <p class="section-label reveal">Gästestimmen</p>
+      <h2 class="section-title reveal">Was unsere Gäste<br><em>sagen</em></h2>
+      <div class="divider reveal"></div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">„Ein kleines Stück Italien im Herzen von Mering. Der Kaffee und mein Pistaziencroissant waren hitverdächtig. Bleibt wie ihr seid!"</p>
+          <p class="review-author">Laura M. · vor 3 Monaten</p>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">„Das CASA FLORENTINA ist ein wundervoller Wohlfühlort für alle, die sich in einem wunderschönen Ambiente aus dem Alltag zurückziehen wollen."</p>
+          <p class="review-author">Phuong Nguyen · vor einem Jahr</p>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">„Wunderschönes, gemütliches Café mit einem sehr freundlichen Team. Die Pistazien-Croissants waren ein Highlight – so lecker! Wir kommen gerne wieder."</p>
+          <p class="review-author">Viktoria S. · vor 4 Monaten</p>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">„Kleines aber feines Café/Bistro mit italienischem Flair. Den gepflegten Crodino genauso wie einen guten Cappuccino – in Verbindung mit ausgewähltem Fingerfood."</p>
+          <p class="review-author">Haol Onalg · vor 5 Monaten</p>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">„Hier passt wirklich alles! Toller Service, wunderschöne Location und sehr leckeres Essen. In der Umgebung gibt es nichts Vergleichbares."</p>
+          <p class="review-author">Marco · vor einem Jahr</p>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">„Wer auf der Suche nach einem feinen, gemütlichen und romantischen Café mit italienisch-französischem Flair ist, der ist hier genau richtig!"</p>
+          <p class="review-author">Auginia Schusche · vor einem Jahr</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHIE -->
+  <section id="philosophie">
+    <div class="container">
+      <div class="philosophie-inner reveal">
+        <p class="section-label">Unsere Philosophie</p>
+        <div class="divider"></div>
+        <p class="philosophie-quote">„Man schmeckt und sieht die Liebe zum Detail in jedem Bissen."</p>
+        <p class="philosophie-text">
+          Casa Florentina steht für das Schöne im Kleinen. Für Qualität, die man nicht erklärt, sondern fühlt.
+          Für Gastfreundschaft, die aus echter Freude entsteht – und für Momente, in denen die Zeit ein wenig langsamer verläuft.
+          Unser Feinkostgeschäft ergänzt das Erlebnis: ausgewählte Produkte aus Italien, die Sie nach Hause tragen können.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EINLADUNG -->
+  <section id="einladung">
+    <div class="container-narrow reveal">
+      <p class="section-label">Ihre Einladung</p>
+      <h2 class="section-title">Besuchen Sie uns in<br><em>Mering</em></h2>
+      <p class="section-lead">Ein kleines Etablissement – mit einer großen Seele. Wir freuen uns auf Sie.</p>
+      <div class="hero-actions">
+        <a href="https://maps.google.com/?q=Casa+Florentina+Bürgermeister-Wohlgeschaffen-Straße+8+86415+Mering" target="_blank" rel="noopener" class="btn-primary">Route planen</a>
+        <a href="tel:" class="btn-secondary">Anrufen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESUCH & KONTAKT -->
+  <section id="kontakt">
+    <div class="container">
+      <p class="section-label reveal">Besuch & Kontakt</p>
+      <h2 class="section-title reveal">So finden Sie<br><em>uns</em></h2>
+      <div class="divider reveal"></div>
+
+      <div class="kontakt-grid">
+
+        <div>
+          <div class="kontakt-block reveal">
+            <h3>Adresse & Kontakt</h3>
+            <div class="info-row">
+              <span class="info-icon">📍</span>
+              <div class="info-text">
+                Bürgermeister-Wohlgeschaffen-Straße 8<br>
+                86415 Mering, Deutschland
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">📞</span>
+              <div class="info-text">
+                <a href="tel:">Telefonnummer auf Google Maps</a>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">⭐</span>
+              <div class="info-text">
+                <strong style="color:var(--espresso)">4,9 von 5 Sternen</strong> · 44 Bewertungen auf Google
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">💶</span>
+              <div class="info-text">Preisklasse: 10–20 €</div>
+            </div>
+            <a href="https://maps.google.com/?q=Casa+Florentina+Bürgermeister-Wohlgeschaffen-Straße+8+86415+Mering" target="_blank" rel="noopener" class="map-btn">
+              ↗ Route planen
+            </a>
+          </div>
+
+          <div class="map-embed reveal" style="margin-top:2rem;">
+            <iframe
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Bürgermeister-Wohlgeschaffen-Straße+8,+86415+Mering&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="kontakt-block reveal">
+          <h3>Öffnungszeiten</h3>
+          <table class="hours-table">
+            <tbody>
+              <tr class="closed"><td>Montag</td><td>Geschlossen</td></tr>
+              <tr class="closed"><td>Dienstag</td><td>Geschlossen</td></tr>
+              <tr><td>Mittwoch</td><td>12:00 – 22:00 Uhr</td></tr>
+              <tr><td>Donnerstag</td><td>12:00 – 22:00 Uhr</td></tr>
+              <tr><td>Freitag</td><td>12:00 – 22:00 Uhr</td></tr>
+              <tr><td>Samstag</td><td>10:00 – 22:00 Uhr</td></tr>
+              <tr><td>Sonntag</td><td>10:00 – 22:00 Uhr</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.78rem; color:var(--taupe); margin-top:1rem; font-style:italic;">
+            * Öffnungszeiten können variieren. Bitte prüfen Sie aktuelle Zeiten auf Google Maps.
+          </p>
+
+          <div style="margin-top:3rem;">
+            <h3>Anfahrt</h3>
+            <div class="info-row">
+              <span class="info-icon">🚂</span>
+              <div class="info-text">Bahnhof Mering – ca. 5–10 Minuten zu Fuß</div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">🚗</span>
+              <div class="info-text">Über die B2 / Augsburg Richtung Mering – Ortseinfahrt folgen</div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">🅿️</span>
+              <div class="info-text">Parkmöglichkeiten im Bereich Ortsmitte vorhanden</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">Casa Florentina</p>
+      <p class="footer-tagline">Un piccolo pezzo d'Italia in Baviera</p>
+      <br />
+      <div class="rating-badge">★★★★★ 4,9 · 44 Bewertungen</div>
+    </div>
+    <div class="footer-col">
+      <h4>Besuchen</h4>
+      <p>Bürgermeister-Wohlgeschaffen-Straße 8</p>
+      <p>86415 Mering</p>
+      <br />
+      <a href="tel:">Telefon: auf Google Maps</a>
+      <br />
+      <a href="https://maps.google.com/?q=Casa+Florentina+86415+Mering" target="_blank" rel="noopener">→ Route planen</a>
+    </div>
+    <div class="footer-col">
+      <h4>Öffnungszeiten</h4>
+      <p>Mo – Di: Geschlossen</p>
+      <p>Mi – Fr: 12:00 – 22:00</p>
+      <p>Sa – So: 10:00 – 22:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Casa Florentina, Mering</span>
+    <span>Feinkost · Café · Bistro · Mering, Bayern</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
